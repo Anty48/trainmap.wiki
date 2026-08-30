@@ -6,8 +6,9 @@ captions on the **segment that follows** a station, and small **train icons**.
 ## Text between stops
 
 `text between={...}` prints a caption **below the line**, on the stretch of track
-between that station and the next one. By default the caption is flanked by a
-`<->` dimension line, as if to say *"this stretch measures so much"*.
+between that station and the next one. By default a `<->` dimension line is drawn
+just under the track, with the caption hanging **below the arrow**, as if to say
+*"this stretch measures so much"*.
 
 | Key | Default | Meaning |
 |-----|---------|---------|
@@ -16,8 +17,9 @@ between that station and the next one. By default the caption is flanked by a
 | `text between arrows` | `true` | Draw the `<->` dimension line (set `false` to hide it). |
 | `text between color` | `black` | Colour of both the text and the arrows. |
 
-The caption is placed **under the track** so it never collides with the (rotated)
-station labels above.
+The arrow hugs the line and the caption sits **below it**, so neither the arrow
+nor the text ever touches the track (nor collides with the rotated station
+labels above).
 
 ```latex
 \begin{trainmap}[mode=rodalies, station step=2.8, badge color=tmS1]
@@ -59,5 +61,47 @@ segment leaving it.
 ```
 
 Both features are shown together in `examples/segment_annotations.tex` in the
-repository. See also **[Configuration Keys](Configuration-Keys)** and the
-**[Command Reference](Command-Reference)**.
+repository.
+
+## Omitted stops and continuations
+
+When only a few stops of a long line matter, break the line instead of listing
+every station.
+
+| Command | What it draws |
+|---------|---------------|
+| `\addskip[<keys>]` | An **ellipsis** (…) punched into the track — "many stations here, not listed". It behaves like a station (it advances the cursor); size the gap with `station step`. |
+| `\adddotsend[<keys>]` | **Continuation dots** at a corner *instead* of a terminal — "the line carries on beyond this diagram". Placed **first** it trails backwards (the line arrives from off-map); placed **last** it trails forwards. |
+
+```latex
+\begin{trainmap}[mode=rodalies, station step=2.4, badge color=tmR1]
+  \settrunk{0/tmR1}
+  \adddotsend                    % the line arrives from off-map
+  \addstation{Blanes}
+  \addstation[text between={38 km}]{Maçanet}
+  \addskip                       % a run of omitted stops
+  \addinterchange{Barcelona\\Sants}
+  \addskip[station step=3.0]      % a wider omitted stretch
+  \addstation{Vilanova}
+  \adddotsend[station step=1.0]   % ... and the line carries on
+\end{trainmap}
+```
+
+> **Note:** LaTeX command names cannot contain underscores, so the continuation
+> command is `\adddotsend` (no underscores).
+
+## Resizing the whole map
+
+The `scale` key zooms the entire diagram as a single graphic — track widths, text
+and spacing all grow (or shrink) by the same factor, keeping the proportions:
+
+```latex
+\begin{trainmap}[mode=rodalies, badge color=tmR4, scale=1.4]  % 40% bigger
+  \settrunk{0/tmR4}
+  \addterminal{Reus}{R4} \addskip \addterminal{Tarragona}{R4}
+\end{trainmap}
+```
+
+These features are shown in `examples/skip_and_continuation.tex` and
+`examples/scaled_map.tex`. See also **[Configuration Keys](Configuration-Keys)**
+and the **[Command Reference](Command-Reference)**.

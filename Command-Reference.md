@@ -29,6 +29,8 @@ again at any point to change the active bundle (e.g. after a line branches away)
 | `\addstation[<keys>]{<name>}` | A **standard station**: a perpendicular tick crossing every track of the trunk, plus a rotated label. |
 | `\addterminal[<keys>]{<name>}{<line>}` | A **terminal**: a filled disc in the badge colour, the name in bold. In `fgc` mode a badge with `<line>` is drawn below the disc; in `rodalies` mode the code appears on the end plates. |
 | `\addinterchange[<keys>]{<name>}` | An **interchange**: a rounded capsule grouping all trunk tracks, a coloured dot per line, and a bold label. |
+| `\addskip[<keys>]` | An **ellipsis** (…) punched into the line, standing in for a run of omitted stations. Behaves like a station (advances the cursor); size the gap with `station step`. |
+| `\adddotsend[<keys>]` | **Continuation dots** at a corner *instead* of a terminal, meaning the route runs on off the map. Placed first they trail backwards; placed last, forwards. |
 
 Any `<name>` may contain `\\` to break it across lines. Every station call
 **advances the cursor** by `station step` centimetres before drawing, and

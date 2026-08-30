@@ -19,6 +19,7 @@ default, or in a command's `[ ... ]` to override a single element.
 | `capsule color` | `black` | Border colour of the capsule. |
 | `station step` | `1.6` | Horizontal distance between stations (cm). |
 | `track sep` | `0.16` | Suggested vertical gap between parallel tracks (cm). |
+| `scale` | `1` | Uniform zoom of the whole map (lines, text and spacing together). |
 | `max width` | `0` | Wrap to a new row past this x (cm); `0` = off. |
 | `row sep` | `2.6` | Vertical distance between wrapped rows (cm). |
 | `label angle` | `45` | Rotation of the station labels (degrees). |
@@ -26,7 +27,7 @@ default, or in a command's `[ ... ]` to override a single element.
 | `corr` | (empty) | Correspondence chips, as a `CODE/colour, ...` list. |
 | `text between` | (empty) | Text under the segment *after* this station. |
 | `text between side` | `center` | `left`, `center` or `right` placement of that text. |
-| `text between arrows` | `true` | Draw a `<->` dimension line under the text. |
+| `text between arrows` | `true` | Draw a `<->` dimension line just under the track, with the caption below it. |
 | `text between color` | `black` | Colour of the annotation text and arrows. |
 | `train` | `false` | Draw a small train icon *at* this station. |
 | `train on segment` | `false` | Draw the train icon on the *following* segment. |
